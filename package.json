@@ -1,0 +1,94 @@
+{
+  "name": "apppamet",
+  "version": "1.0.5",
+  "description": "Profesionální desktopová aplikace pro osobní paměť",
+  "main": "public/electron.js",
+  "homepage": "./",
+  "private": true,
+  "dependencies": {
+    "@testing-library/jest-dom": "^5.16.4",
+    "@testing-library/react": "^13.3.0",
+    "@testing-library/user-event": "^13.5.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.3.0",
+    "react-scripts": "5.0.1",
+    "styled-components": "^5.3.5",
+    "bcryptjs": "^2.4.3",
+    "mysql2": "^2.3.3",
+    "crypto-js": "^4.1.1",
+    "uuid": "^9.0.0",
+    "lucide-react": "^0.263.1",
+    "react-hot-toast": "^2.4.0",
+    "date-fns": "^2.29.3",
+    "electron-updater": "^6.1.7"
+  },
+  "devDependencies": {
+    "electron": "^20.0.0",
+    "electron-builder": "^23.3.3",
+    "concurrently": "^7.2.2",
+    "wait-on": "^6.0.1",
+    "tailwindcss": "^3.1.8",
+    "autoprefixer": "^10.4.7",
+    "postcss": "^8.4.14"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "build:electron": "react-scripts build && electron .",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "electron": "electron .",
+    "electron-dev": "react-scripts build && electron .",
+    "electron-pack": "npm run build && cd backend && npm ci --only=prod || npm install --only=prod && cd .. && electron-builder",
+    "install-app": "node install.js"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "build": {
+    "appId": "com.apppamet.app",
+    "productName": "AppPamet",
+    "directories": {
+      "output": "dist"
+    },
+    "compression": "store",
+    "files": [
+      "build/**/*",
+      "public/electron.js",
+      "backend/**/*"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "LukGamesCZ",
+        "repo": "AlphaApp",
+        "releaseType": "release"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
